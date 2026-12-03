@@ -2,6 +2,15 @@
 
 Assessment date: 19 August 2026
 
+## Matt Pocock refresh and additions, 3 December 2026
+
+Refreshed `mattpocock/skills` from `9c9f36cc` to `58af1d7` (`v1.3.1`, MIT):
+
+- Updated existing vendored skills, adopting `domain-modeling`'s `CONTEXT.md` -> `GLOSSARY.md` rename while preserving local portability adaptations and <=200-character descriptions.
+- Added explicit-only `retro` (`core`) for session environment audits and `wizard` (`builder`) for interactive manual-setup scripts.
+- Added explicit-only optional `to-spec` and `to-tickets` (stripped of `/setup-matt-pocock-skills` scaffolding so they work with local files or any configured tracker). Left `implement-spec` out to avoid colliding with `astrobyte-workflows`.
+- Folded Matt's `pr` template (adapted from Dex Horthy's `show-me`) non-destructively into `astrobyte-workflows/references/pr-body.md`, `improve-codebase-architecture` into `astrobyte-architect/references/audit.md`, vertical-slice / expand-contract planning and `perfect-docs` site-check principles into `astrobyte-mode/references/build-and-debug.md`, and `chief-of-staff` dated-history / after-friction rules into `astrobyte-show-work`.
+
 ## Frontend design addition, 15 October 2026
 
 Add Anthropic's `frontend-design` to `builder` and `full` alongside `frontend-ui-engineering`. The [pinned official instructions](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design/SKILL.md) supply a visual-design process that complements the engineering specialist. The [package license](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design/LICENSE.txt) is Apache-2.0, and [upstream history](https://github.com/anthropics/skills/commits/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) makes maintenance reviewable.

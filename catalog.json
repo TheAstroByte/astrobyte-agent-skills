@@ -319,6 +319,18 @@
       "runtime_resources": ["agents/openai.yaml"]
     },
     "to-questionnaire": {"source": "mattpocock", "tier": "builder"},
+    "to-spec": {
+      "source": "mattpocock",
+      "tier": "optional",
+      "explicit_only": true,
+      "runtime_resources": ["agents/openai.yaml"]
+    },
+    "to-tickets": {
+      "source": "mattpocock",
+      "tier": "optional",
+      "explicit_only": true,
+      "runtime_resources": ["agents/openai.yaml"]
+    },
     "wizard": {
       "source": "mattpocock",
       "tier": "builder",

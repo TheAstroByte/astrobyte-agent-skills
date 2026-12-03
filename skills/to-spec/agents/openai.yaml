@@ -1,0 +1,6 @@
+interface:
+  display_name: "To Spec"
+  short_description: "Synthesize conversation and codebase context into a seam-first spec"
+  default_prompt: "Use $to-spec to synthesize our discussion into a spec."
+policy:
+  allow_implicit_invocation: false
