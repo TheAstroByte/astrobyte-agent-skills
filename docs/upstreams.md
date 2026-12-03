@@ -31,7 +31,7 @@ Other portability adaptations give `research` a current-agent path when delegati
 
 ## Current source roles
 
-- Matt Pocock: requirements, domain language, module design, diagnosis, research, prototypes, handoffs, and agent-facing writing.
+- Matt Pocock: requirements, domain language (`GLOSSARY.md` and ADRs), module design, diagnosis, research, prototypes, handoffs, session retrospectives (`retro`), interactive human-setup wizards (`wizard`), optional spec/ticket synthesis (`to-spec`, `to-tickets`), PR body visuals (adapted into `astrobyte-workflows/references/pr-body.md` with Dex Horthy `show-me` credit), architecture audits (adapted into `astrobyte-architect/references/audit.md`), and agent-facing writing.
 - Pstack: concise writing, blast-radius proof, technical writing, TypeScript discipline, playbook routing, and engineering principles.
 - Addy Osmani: specialist gaps in APIs, frontend, browser verification, security, CI/CD, Git, migrations, observability, performance, shipping, and source-grounded implementation.
 - Anthropic: visual direction for new interfaces and deliberate redesigns through `frontend-design`. Preserve the unchanged instructions and package-local Apache-2.0 license from the commit in `catalog.json`. Review upstream resources and applicable notices at every refresh. The upstream package files remain `SKILL.md` and `LICENSE.txt`; Astrobyte adds the generated `LICENSES.txt` notice.

@@ -8,7 +8,7 @@
 4. Ship one pull request by default. When the feature spans separable components, sketch the series first: one line per pull request, in dependency order, smallest viable pull request first. Confirm the sketch with the operator.
 5. Plan, build, review, and open each pull request one at a time, and stop for the operator after each one. Plan the next pull request in detail only after the previous one merges. Name the files that pull request may touch. The review checks the diff against that list.
 6. When a reviewer or the repository points to an existing implementation, copy it and prove the copy with a diff against the source.
-7. Implement a thin vertical slice through storage, logic, API, and UI as required.
+7. Implement a thin vertical slice (tracer bullet) through storage, logic, API, and UI as required, declaring explicit blocking edges between dependent slices so each slice is independently verifiable.
 8. Validate untrusted input at boundaries and preserve authorization, provenance, and error contracts.
 9. Verify the real interface and update tests, docs, and examples that describe changed behavior.
 
@@ -40,7 +40,7 @@ Complete when the target improves against baseline without a material regression
 1. State the invariant behavior and target structure.
 2. Prove current behavior at the affected boundary.
 3. Remove dead paths that obscure the target.
-4. Move callers in verifiable units. Preserve compatibility only when it is an explicit requirement.
+4. Move callers in verifiable units. For wide mechanical refactors whose blast radius prevents a single green vertical slice, sequence as **expand–contract**: add the new form beside the old, migrate callers in green batches, then delete the old form once no caller remains. Preserve compatibility only when it is an explicit requirement.
 5. Delete obsolete paths once their callers are gone.
 6. Verify behavior, documentation, and operational rollback.
 
