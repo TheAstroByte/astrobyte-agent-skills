@@ -40,7 +40,11 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("browser-testing-with-devtools", workflow)
         self.assertEqual(resolve_selection(self.catalog, ["diagnosing-bugs"]), ["diagnosing-bugs"])
         self.assertEqual(resolve_selection(self.catalog, ["frontend-design"]), ["frontend-design"])
-        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 41)
+        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 42)
+        for profile in ("core", "builder", "full"):
+            with self.subTest(profile=profile):
+                self.assertIn("astrobyte-workflows", self.catalog["profiles"][profile])
+        self.assertTrue(self.catalog["skills"]["astrobyte-workflows"]["explicit_only"])
         self.assertIn("retro", resolve_selection(self.catalog, self.catalog["profiles"]["core"]))
         self.assertIn("wizard", resolve_selection(self.catalog, self.catalog["profiles"]["builder"]))
         self.assertNotIn("wizard", resolve_selection(self.catalog, self.catalog["profiles"]["core"]))

@@ -251,7 +251,7 @@ class PreferenceTests(unittest.TestCase):
             validate_pr_workflows(failing)
         self.assertEqual(failing["review_method"], "sol-loop")
 
-    def test_interview_default_maps_a_legacy_saved_selection(self) -> None:
+    def test_interview_omits_promoted_workflows_from_optional_selection(self) -> None:
         config = {"optional_skills": ["astrobyte-pr-workflows"]}
         self.state.mkdir(parents=True, exist_ok=True)
         (self.state / "config.json").write_text(json.dumps(config))
@@ -270,7 +270,7 @@ class PreferenceTests(unittest.TestCase):
              patch("scripts.install.detect_harnesses", return_value=["cursor"]):
             with self.assertRaises(Stop):
                 install.interactive_answers(self.home, self.profile, self.registry)
-        self.assertEqual(offered["previous"], ["astrobyte-workflows"])
+        self.assertEqual(offered["previous"], [])
 
 
     def test_invalid_workflow_choices_are_rejected(self) -> None:

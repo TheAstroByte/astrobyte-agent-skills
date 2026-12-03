@@ -40,6 +40,7 @@
   "profiles": {
     "core": [
       "astrobyte-mode",
+      "astrobyte-workflows",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -68,6 +69,7 @@
     ],
     "builder": [
       "astrobyte-mode",
+      "astrobyte-workflows",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -106,6 +108,7 @@
     ],
     "full": [
       "astrobyte-mode",
+      "astrobyte-workflows",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -167,7 +170,7 @@
   "skills": {
     "astrobyte-workflows": {
       "source": "astrobyte",
-      "tier": "optional",
+      "tier": "core",
       "explicit_only": true,
       "portable_preferences": true,
       "derived_from": [

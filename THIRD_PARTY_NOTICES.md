@@ -14,6 +14,6 @@ Every skill carries generated `LICENSES.txt` notices selected from its catalog s
 
 The Anthropic frontend-design instructions and license are unchanged upstream files. Its license travels with standalone installations, alongside the generated notice. The upstream repository's third-party notices describe software and fonts outside its original two-file package; those components are not redistributed here.
 
-The optional Astrobyte PR workflows adapt tstack's finish, review, council, continuation, and PR-feedback procedures. They share existing Astrobyte gates and use a separate local setup helper. Both finish operations leave work unmerged. No tstack watcher script is redistributed. The source license travels with the optional package.
+The Astrobyte PR workflows adapt tstack's finish, review, council, continuation, and PR-feedback procedures. They share existing Astrobyte gates and use a separate local setup helper. Both finish operations leave work unmerged. No tstack watcher script is redistributed. The source license travels with the package.
 
 Astrobyte-owned skills combine general engineering ideas from these sources with new routing, portability, configuration, and safety behavior. Their provenance is recorded in `catalog.json` and `docs/upstreams.md`.

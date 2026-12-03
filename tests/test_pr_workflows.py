@@ -165,7 +165,7 @@ class PRWorkflowStateTests(unittest.TestCase):
         self.cli("policy", script=copied / "scripts/workflow_state.py", expected=1)
         self.assertFalse(self.state.exists())
 
-    def test_native_install_keeps_default_clean_and_exports_selected_policy(self) -> None:
+    def test_native_install_includes_workflows_and_preserves_legacy_preferences(self) -> None:
         home = self.root / "installed-home"
         command = [sys.executable, "-B", str(ROOT / "scripts/install.py"), "--harnesses", "cursor", "--home", str(home), "--yes"]
 
@@ -175,7 +175,10 @@ class PRWorkflowStateTests(unittest.TestCase):
 
         install()
         target = home / ".cursor/skills/astrobyte-workflows"
-        self.assertFalse(target.exists())
+        self.assertTrue((target / "SKILL.md").is_file())
+        default_policy = self.cli("policy", script=target / "scripts/workflow_state.py")
+        self.assertEqual(default_policy["pr_workflows"]["review_method"], "baseline")
+        self.assertFalse((self.state / "pr-workflows").exists())
         delta = {
             "schema_version": 1,
             "baseline": {"handle": "astrobyte", "repository_version": "0.5.0"},
