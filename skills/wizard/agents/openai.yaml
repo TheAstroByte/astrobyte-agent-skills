@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Wizard"
+  short_description: "Generate an interactive bash wizard for manual human setup steps"
+  default_prompt: "Use $wizard to generate an interactive bash wizard for these manual setup steps."
+policy:
+  allow_implicit_invocation: false

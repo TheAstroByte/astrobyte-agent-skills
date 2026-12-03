@@ -40,7 +40,10 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("browser-testing-with-devtools", workflow)
         self.assertEqual(resolve_selection(self.catalog, ["diagnosing-bugs"]), ["diagnosing-bugs"])
         self.assertEqual(resolve_selection(self.catalog, ["frontend-design"]), ["frontend-design"])
-        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 39)
+        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 41)
+        self.assertIn("retro", resolve_selection(self.catalog, self.catalog["profiles"]["core"]))
+        self.assertIn("wizard", resolve_selection(self.catalog, self.catalog["profiles"]["builder"]))
+        self.assertNotIn("wizard", resolve_selection(self.catalog, self.catalog["profiles"]["core"]))
 
     def test_frontend_profiles_and_copied_license_requirement(self) -> None:
         for profile in ("builder", "full"):

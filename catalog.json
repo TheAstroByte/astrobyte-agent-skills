@@ -61,6 +61,7 @@
       "prototype",
       "research",
       "handoff",
+      "retro",
       "writing-for-agents",
       "unslop",
       "blast-radius"
@@ -88,7 +89,9 @@
       "prototype",
       "research",
       "handoff",
+      "retro",
       "to-questionnaire",
+      "wizard",
       "writing-for-agents",
       "unslop",
       "blast-radius",
@@ -124,7 +127,9 @@
       "prototype",
       "research",
       "handoff",
+      "retro",
       "to-questionnaire",
+      "wizard",
       "writing-for-agents",
       "unslop",
       "blast-radius",
@@ -174,7 +179,8 @@
         "tstack:modernize",
         "tstack:babysit-pr",
         "tstack:file-pr",
-        "tstack:leaving-pr-comments"
+        "tstack:leaving-pr-comments",
+        "mattpocock:pr"
       ],
       "dependencies": [
         "astrobyte-mode",
@@ -188,6 +194,7 @@
         "references/council.md",
         "references/continuation.md",
         "references/pr-feedback.md",
+        "references/pr-body.md",
         "references/t3.md",
         "scripts/workflow_state.py",
         "LICENSE.tstack.txt"
@@ -196,6 +203,9 @@
     "astrobyte-mode": {
       "source": "astrobyte",
       "tier": "core",
+      "derived_from": [
+        "mattpocock:perfect-docs"
+      ],
       "dependencies": [
         "astrobyte-project-startup",
         "astrobyte-architect",
@@ -259,7 +269,8 @@
       "tier": "core",
       "derived_from": [
         "pstack:architect",
-        "mattpocock:codebase-design"
+        "mattpocock:codebase-design",
+        "mattpocock:improve-codebase-architecture"
       ],
       "dependencies": [
         "codebase-design"
@@ -269,10 +280,13 @@
           "skill": "api-and-interface-design",
           "when": "Designing a public HTTP or GraphQL contract"
         }
+      ],
+      "runtime_resources": [
+        "references/audit.md"
       ]
     },
     "astrobyte-verify-project": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:create-verification-skill", "pstack:maintain-verification-skill"]},
-    "astrobyte-show-work": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:show-me-your-work"]},
+    "astrobyte-show-work": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:show-me-your-work", "mattpocock:chief-of-staff"]},
     "astrobyte-review": {
       "source": "astrobyte",
       "tier": "core",
@@ -297,7 +311,20 @@
     "prototype": {"source": "mattpocock", "tier": "core"},
     "research": {"source": "mattpocock", "tier": "core"},
     "handoff": {"source": "mattpocock", "tier": "core"},
+    "retro": {
+      "source": "mattpocock",
+      "tier": "core",
+      "explicit_only": true,
+      "dependencies": ["writing-for-agents"],
+      "runtime_resources": ["agents/openai.yaml"]
+    },
     "to-questionnaire": {"source": "mattpocock", "tier": "builder"},
+    "wizard": {
+      "source": "mattpocock",
+      "tier": "builder",
+      "explicit_only": true,
+      "runtime_resources": ["agents/openai.yaml", "template.sh"]
+    },
     "writing-for-agents": {"source": "mattpocock", "tier": "core"},
     "unslop": {"source": "pstack", "tier": "core"},
     "blast-radius": {"source": "pstack", "tier": "core", "dependencies": ["unslop"]},

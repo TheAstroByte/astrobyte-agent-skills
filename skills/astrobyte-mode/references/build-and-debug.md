@@ -45,3 +45,11 @@ Complete when the target improves against baseline without a material regression
 6. Verify behavior, documentation, and operational rollback.
 
 Complete when callers converge on the target structure and the old path is either removed or deliberately supported.
+
+## Documentation sites
+
+When writing, restructuring, or auditing a project documentation site:
+
+1. **One home per fact:** each concept, guide, or reference entry owns one canonical home; every other page links there with at most a one-line gloss so behavior updates stay a one-place edit.
+2. **Learning-graph order:** in onboarding and Learn docs, introduce each concept before relying on it (avoid forward mentions that create cycles).
+3. **Automated doc checks:** enforce what a machine can verify in CI — code examples checked against live source, coverage of public exports, internal link resolution, and redirects for moved URLs. Reserve human/agent review for prose quality and reading order.

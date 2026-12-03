@@ -8,7 +8,7 @@ The saved policy never replaces live branch requirements or human decisions. Bot
 
 ## File or update a PR
 
-Use the existing publication gate and Git attribution. Inspect the current diff against the actual base and check for an existing PR on the branch. Follow repository title and draft conventions. Preserve the current concise, problem-first description, relevant verification, and material limits. Inspect publishing content for private details. Add no council score table, internal workflow narration, or guessed model identity.
+Use the existing publication gate and Git attribution. Inspect the current diff against the actual base and check for an existing PR on the branch. Follow repository title, PR template, and draft conventions. Use [PR body guide](pr-body.md) non-destructively to structure visual summaries, before/after evidence, and merge danger (one-way vs two-way door and blast radius) inside the repository's template or as the default layout when none exists. Inspect publishing content for private details. Add no council score table, internal workflow narration, or guessed model identity.
 
 Posting a PR or reply needs authority from the requested task. Creating a PR does not by itself request continuous monitoring; a finish or babysit operation does.
 
