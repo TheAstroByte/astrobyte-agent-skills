@@ -1,10 +1,10 @@
-# Optional PR workflows
+# PR workflows
 
-The optional `astrobyte-workflows` package adds deliberate PR completion, review, and continuation operations. It is absent from every default bundle. A normal quick install keeps its existing behavior.
+The `astrobyte-workflows` package is included in the core, builder, and full profiles. Its PR completion, review, council, and continuation commands are explicit. If you install a custom skill subset, include `astrobyte-workflows` to get these commands.
 
-## Select it during personalization
+## Personalize workflow settings
 
-Ask for the optional PR workflows, or review a delta such as:
+Set only the options you want to override. For example, this delta selects Review Loop as the independent review method:
 
 ```json
 {
@@ -14,7 +14,6 @@ Ask for the optional PR workflows, or review a delta such as:
     "repository_version": "0.5.0"
   },
   "overrides": {
-    "optional_skills": ["astrobyte-workflows"],
     "pr_workflows": {
       "review_method": "review-loop",
       "council_round_limit": 3,
@@ -24,7 +23,7 @@ Ask for the optional PR workflows, or review a delta such as:
 }
 ```
 
-An explicit optional-skill list replaces the saved optional selection. Retain any other optional skills you still want. Omit the list to preserve the existing selection.
+Saved optional selections that include `astrobyte-workflows` remain valid, including on custom skill subsets.
 
 Apply the reviewed delta through the existing installation preview:
 

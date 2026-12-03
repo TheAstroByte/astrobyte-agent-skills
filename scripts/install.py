@@ -325,6 +325,7 @@ def interactive_answers(
     if not isinstance(optional_default, list) or not all(isinstance(name, str) for name in optional_default):
         raise ValueError("Existing optional_skills must be a list of names")
     optional_default = current_names(optional_default, load_json(CATALOG_PATH))
+    optional_default = [name for name in optional_default if name != "astrobyte-workflows"]
     optional_skills = ask_optional_skills(optional_names, optional_default)
     identity_profile = dict(operator_profile or {})
     identity_profile["git_identity"] = {**identity_profile.get("git_identity", {}), **overrides.get("git_identity", {})}
@@ -407,7 +408,8 @@ def validate_optional_skills(names: Any, catalog: dict[str, Any]) -> list[str]:
     if len(names) != len(set(names)):
         raise ValueError("optional_skills must not contain duplicates")
     allowed = {name for name, info in catalog["skills"].items() if info.get("tier") == "optional"}
-    unknown = sorted(set(names) - allowed)
+    # Keep old selections valid, including explicit subsets that rely on this entry.
+    unknown = sorted(set(names) - allowed - {"astrobyte-workflows"})
     if unknown:
         raise ValueError(f"Unknown optional_skills: {', '.join(unknown)}")
     return names

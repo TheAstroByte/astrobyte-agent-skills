@@ -22,7 +22,7 @@ New personalization uses `templates/preferences.json`, with schema version 1. `b
 
 `overrides.pr_workflows` holds reusable optional PR-workflow choices: `review_method` is `baseline` or `review-loop`, `council_round_limit` is an integer from 1 to 20, and `t3` is a boolean. Omitted fields inherit their configured values. These choices do not grant authority, invoke a command, configure model access, or install a package by themselves. Exact model routes stay local.
 
-The [optional PR workflows](pr-workflows.md) package supplies the review-loop method and explicit commands. Select the package alongside `review_method: review-loop`; requesting a method whose package is missing leaves that review pending. Selecting the method does not invoke council or another finish operation.
+Every standard profile includes the [PR workflows](pr-workflows.md) package. If you install a custom subset and select `review_method: review-loop`, include `astrobyte-workflows` in that subset. The review stays pending if the package is missing. Selecting the method does not invoke council or another finish operation.
 
 Apply a reviewed file with `python3 scripts/install.py --quick --harnesses cursor --preferences <file>`. The installer stores it locally beside `config.json`. Local-only personalization is a complete result. Repository creation and publication are separate choices.
 
