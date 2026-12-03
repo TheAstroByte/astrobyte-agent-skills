@@ -19,6 +19,8 @@ Rules:
 - Link to configs, commits, runs, traces, metrics, tests, or screenshots instead of pasting bulk output.
 - Use `accepted`, `rejected`, `inconclusive`, or `blocked` as status.
 - Record failed and rejected work when it prevents repetition.
+- Write history, not the present: date claims and cite `repo@commit` for code facts rather than bare "currently" or "now". When a fact changes, add a new dated row and mark the earlier claim superseded instead of silently overwriting it.
+- After repeated friction (workarounds, retries, or missing visibility), record one concrete environment fix to offer the operator (a deterministic check, a narrower interface, or read-only log/data access).
 - Keep secrets, tokens, personal data, and raw sensitive inputs out of the log.
 - Commit the trail only when it is part of the review or reproducibility contract.
 

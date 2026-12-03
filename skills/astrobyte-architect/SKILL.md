@@ -29,3 +29,5 @@ Produce:
 Architecture is complete when implementation can proceed without inventing a second source of truth or an unresolved ownership boundary.
 
 For detailed module vocabulary, use `codebase-design`. For public HTTP or GraphQL contracts, also use `api-and-interface-design`. If that conditional specialist is unavailable, report the missing capability and request its installation before applying that branch. Other architecture tasks do not need it.
+
+When the operator explicitly asks for an architecture audit or deepening scan of an existing codebase, follow [architecture audit mode](references/audit.md).
