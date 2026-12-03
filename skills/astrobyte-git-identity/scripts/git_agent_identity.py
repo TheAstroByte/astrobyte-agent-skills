@@ -23,7 +23,7 @@ except ModuleNotFoundError:
 
 TRAILER_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9-]*$")
 # Product names agents commonly pass for themselves, mapped to their policy keys.
-HARNESS_ALIASES = {"claude-code": "claude", "cursor-agent": "cursor"}
+HARNESS_ALIASES = {"claude-code": "claude", "cursor-agent": "cursor", "agy": "antigravity"}
 
 
 @dataclass(frozen=True)

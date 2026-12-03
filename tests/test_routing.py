@@ -37,6 +37,7 @@ class RoutingInstallTests(unittest.TestCase):
         self.codex_agents = self.home / ".codex/AGENTS.md"
         self.opencode_agents = self.home / ".config/opencode/AGENTS.md"
         self.vibe_agents = self.home / ".vibe/AGENTS.md"
+        self.antigravity_rule = self.home / ".gemini/config/rules/astrobyte-routing.md"
 
     def run_installer(self, *args: str, inputs: list[str] | None = None) -> tuple[int, str]:
         output = io.StringIO()
@@ -220,6 +221,44 @@ class RoutingInstallTests(unittest.TestCase):
         self.assertEqual(self.manifest()["targets"][str(shared)]["harnesses"], ["opencode"])
         self.assertFalse(self.vibe_agents.exists())
         self.assertTrue(self.opencode_agents.exists())
+        self.assertEqual(self.check()[0], 0)
+
+    def test_antigravity_gets_owned_always_on_rule_and_gemini_config_skills(self) -> None:
+        code, output = self.install("antigravity")
+        self.assertEqual(code, 0, output)
+        text = self.antigravity_rule.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\ntrigger: always_on\n"))
+        self.assertIn(routing.OWNED_MARKER, text)
+        self.assertIn("`astrobyte-review`", text)
+        self.assertTrue((self.home / ".gemini/config/skills/astrobyte-mode/SKILL.md").is_file())
+        manifest = self.manifest()
+        record = manifest["routing"][str(self.antigravity_rule)]
+        self.assertEqual(record["harness"], "antigravity")
+        self.assertEqual(record["kind"], "owned-file")
+        self.assertEqual(self.check()[0], 0)
+
+    def test_gemini_home_override_moves_antigravity_skills_and_routing(self) -> None:
+        os.environ["GEMINI_HOME"] = str(self.root / "gemini-home")
+        code, output = self.install("antigravity")
+        self.assertEqual(code, 0, output)
+        override_rule = self.root / "gemini-home/config/rules/astrobyte-routing.md"
+        override_skill = self.root / "gemini-home/config/skills/astrobyte-mode/SKILL.md"
+        self.assertTrue(override_rule.is_file())
+        self.assertTrue(override_skill.is_file())
+        self.assertFalse((self.home / ".gemini").exists())
+        self.assertEqual(self.check()[0], 0)
+        os.environ["GEMINI_HOME"] = str(self.root / "gemini-home-moved")
+        code, output = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn(f"skills not at the active antigravity location: {self.root / 'gemini-home-moved/config/skills'}", output)
+        self.assertIn(f"routing not at the active antigravity location: {self.root / 'gemini-home-moved/config/rules/astrobyte-routing.md'}", output)
+
+    def test_antigravity_uninstall_removes_skills_and_routing(self) -> None:
+        self.assertEqual(self.install("antigravity")[0], 0)
+        code, output = self.run_installer("--uninstall", "--harnesses", "antigravity", "--yes")
+        self.assertEqual(code, 0, output)
+        self.assertFalse(self.antigravity_rule.exists())
+        self.assertFalse((self.home / ".gemini/config/skills/astrobyte-mode").exists())
         self.assertEqual(self.check()[0], 0)
 
     def test_codex_override_shadow_is_reported_and_not_success(self) -> None:

@@ -66,6 +66,10 @@
       "mistral-vibe": {
         "name": "Mistral Vibe",
         "email": "mistral-vibe@local.invalid"
+      },
+      "antigravity": {
+        "name": "Antigravity",
+        "email": "antigravity@local.invalid"
       }
     }
   },
