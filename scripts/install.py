@@ -84,6 +84,12 @@ HARNESSES: dict[str, Harness] = {
     "cursor": Harness("cursor", "cursor", (".cursor",), lambda home: home / ".cursor" / "skills"),
     "claude": Harness("claude", "claude", (".claude",), lambda home: routing.claude_root(home) / "skills"),
     "hermes": Harness("hermes", "hermes", (".hermes",), lambda home: home / ".hermes" / "skills" / "astrobyte"),
+    "antigravity": Harness(
+        "antigravity",
+        "agy",
+        (".gemini/config", ".gemini/antigravity", ".gemini/antigravity-cli"),
+        lambda home: routing.gemini_home(home) / "config" / "skills",
+    ),
 }
 
 
@@ -621,6 +627,9 @@ def legacy_roots(harnesses: list[str], home: Path) -> list[Path]:
         roots.append(home / ".cursor" / "skills")
     if "claude" in harnesses:
         roots.append(routing.claude_root(home) / "skills")
+    if "antigravity" in harnesses:
+        roots.append(routing.gemini_home(home) / "config" / "skills")
+        roots.append(routing.gemini_home(home) / "antigravity" / "skills")
     return list(dict.fromkeys(roots))
 
 

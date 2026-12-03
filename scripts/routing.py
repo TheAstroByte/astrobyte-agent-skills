@@ -18,12 +18,13 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_RELATIVE = Path("templates") / "routing.md"
 TEMPLATE_SCHEMA = 1
-ROUTING_HARNESSES = ("cursor", "codex", "opencode", "claude", "mistral-vibe")
+ROUTING_HARNESSES = ("cursor", "codex", "opencode", "claude", "mistral-vibe", "antigravity")
 REQUIRED_SKILLS = frozenset({"astrobyte-mode", "astrobyte-review", "astrobyte-git-identity"})
 ENVIRONMENT_OVERRIDES = (
     "CLAUDE_CONFIG_DIR",
     "CODEX_HOME",
     "VIBE_HOME",
+    "GEMINI_HOME",
     "XDG_CONFIG_HOME",
     "OPENCODE_DISABLE_CLAUDE_CODE",
     "OPENCODE_DISABLE_CLAUDE_CODE_PROMPT",
@@ -42,6 +43,13 @@ CURSOR_FRONTMATTER = (
     "alwaysApply: true\n"
     "---\n"
 )
+ANTIGRAVITY_FRONTMATTER = (
+    "---\n"
+    "trigger: always_on\n"
+    "description: Route substantial work through the installed Astrobyte skills\n"
+    "---\n"
+)
+OWNED_FRONTMATTER = {"cursor": CURSOR_FRONTMATTER, "antigravity": ANTIGRAVITY_FRONTMATTER}
 FORBIDDEN_TEMPLATE_CONTENT = (
     (re.compile(r"~/"), "a home-relative path"),
     (re.compile(r"\$HOME\b|\$\{HOME\}"), "$HOME"),
@@ -91,6 +99,12 @@ def vibe_home(home: Path) -> Path:
     return Path(override).expanduser() if override else home / ".vibe"
 
 
+def gemini_home(home: Path) -> Path:
+    """Return the Antigravity home; its personal customizations live in its `config` folder."""
+    override = os.environ.get("GEMINI_HOME")
+    return Path(override).expanduser() if override else home / ".gemini"
+
+
 def harness_location(harness: str, home: Path) -> Location:
     if harness == "cursor":
         return Location(harness, home / ".cursor" / "rules" / "astrobyte-routing.mdc", OWNED_FILE)
@@ -102,6 +116,8 @@ def harness_location(harness: str, home: Path) -> Location:
         return Location(harness, xdg_config_home(home) / "opencode" / "AGENTS.md", MANAGED_BLOCK)
     if harness == "mistral-vibe":
         return Location(harness, vibe_home(home) / "AGENTS.md", MANAGED_BLOCK)
+    if harness == "antigravity":
+        return Location(harness, gemini_home(home) / "config" / "rules" / "astrobyte-routing.md", OWNED_FILE)
     raise RoutingError(f"{harness} has no always-loaded routing location")
 
 
@@ -134,7 +150,7 @@ def template_body(root: Path = REPO_ROOT) -> str:
 
 
 def render_owned(harness: str, body: str) -> str:
-    header = CURSOR_FRONTMATTER if harness == "cursor" else ""
+    header = OWNED_FRONTMATTER.get(harness, "")
     return f"{header}{OWNED_MARKER}\n{body}"
 
 

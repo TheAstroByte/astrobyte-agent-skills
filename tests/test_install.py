@@ -74,9 +74,15 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(next(iter(groups.values())), ["codex", "opencode", "mistral-vibe"])
         self.assertEqual(install.HARNESSES["mistral-vibe"].destination(self.home), self.home / ".agents" / "skills")
 
-    def test_same_install_resolution_supports_one_shared_two_and_five_harnesses(self) -> None:
+    def test_antigravity_uses_gemini_config_skills_destination(self) -> None:
+        self.assertEqual(
+            install.HARNESSES["antigravity"].destination(self.home),
+            self.home / ".gemini" / "config" / "skills",
+        )
+
+    def test_same_install_resolution_supports_one_shared_two_and_all_harnesses(self) -> None:
         profile, _, _ = install.load_operator(install.REPO_ROOT)
-        for harnesses, destinations in ((["cursor"], 1), (["codex", "opencode"], 1), (list(install.HARNESSES), 4)):
+        for harnesses, destinations in ((["cursor"], 1), (["codex", "opencode"], 1), (list(install.HARNESSES), 5)):
             with self.subTest(harnesses=harnesses):
                 answers = install.validate_answers(install.resolve_install_answers(self.home, profile, harnesses, None), self.catalog)
                 self.assertEqual(answers["harnesses"], harnesses)
