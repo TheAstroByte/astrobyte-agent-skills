@@ -11,7 +11,7 @@
     },
     {
       "title": "Engineering specialists",
-      "skills": ["unslop", "blast-radius", "technical-writing", "typescript-best-practices", "api-and-interface-design", "frontend-ui-engineering", "browser-testing-with-devtools", "security-and-hardening", "source-driven-development"]
+      "skills": ["unslop", "blast-radius", "technical-writing", "typescript-best-practices", "frontend-design"]
     }
   ]
 }

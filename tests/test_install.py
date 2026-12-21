@@ -115,14 +115,14 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(installed, set(self.catalog["profiles"][baseline["skill_profile"]]))
 
     def test_quick_install_preserves_existing_preferences_and_managed_skills(self) -> None:
-        original = install.validate_answers({**self.answers, "optional_skills": ["git-workflow-and-versioning"]}, self.catalog)
+        original = install.validate_answers({**self.answers, "optional_skills": ["to-spec"]}, self.catalog)
         install.apply_plan(original, install.build_plan(original, self.home, self.catalog), self.home)
         config = install.load_json(self.state / "config.json")
         config.update({"delivery_mode": "prototype", "optional_skills": [], "custom_preference": "keep"})
         install.atomic_json_write(self.state / "config.json", config)
         (self.state / "working-agreement.md").write_text("Personal agreement\n")
         prior_profile = (self.state / "operator-profile.json").read_bytes()
-        optional_target = self.home / ".agents" / "skills" / "git-workflow-and-versioning"
+        optional_target = self.home / ".agents" / "skills" / "to-spec"
         with patch("builtins.input", side_effect=AssertionError("Unexpected interview")):
             self.assertEqual(install.main(["--quick", "--harnesses", "cursor", "--home", str(self.home), "--yes"]), 0)
         current = install.load_json(self.state / "config.json")
@@ -334,7 +334,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(validated["unattended_external_actions"], "allow-configured")
 
     def test_optional_skill_is_absent_by_default_and_opted_in_only_when_selected(self) -> None:
-        name = "git-workflow-and-versioning"
+        name = "to-spec"
         answers = install.validate_answers(dict(self.answers), self.catalog)
         self.assertEqual(answers["optional_skills"], [])
         self.assertNotIn(name, {item["skill"] for item in install.build_plan(answers, self.home, self.catalog)})
@@ -355,7 +355,7 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(any(path.endswith(name) for path in backups))
 
     def test_optional_skill_conflict_is_backed_up(self) -> None:
-        name = "git-workflow-and-versioning"
+        name = "to-spec"
         target = self.home / ".agents" / "skills" / name
         target.mkdir(parents=True)
         (target / "SKILL.md").write_text("local version\n", encoding="utf-8")
@@ -366,12 +366,12 @@ class InstallTests(unittest.TestCase):
         self.assertIn("local version", (next(Path(p) for p in backups if p.endswith(name)) / "SKILL.md").read_text())
 
     def test_optional_selection_can_be_cleared_interactively(self) -> None:
-        name = "git-workflow-and-versioning"
+        name = "to-spec"
         with patch.object(install, "ask", return_value="-"):
             self.assertEqual(install.ask_optional_skills([name], [name]), [])
 
     def test_optional_skill_answer_rejects_unknown_duplicates_and_wrong_type(self) -> None:
-        for selection in (["unknown"], ["git-workflow-and-versioning"] * 2, "git-workflow-and-versioning"):
+        for selection in (["unknown"], ["to-spec"] * 2, "to-spec"):
             with self.subTest(selection=selection), self.assertRaisesRegex(ValueError, "optional_skills"):
                 install.validate_answers({**self.answers, "optional_skills": selection}, self.catalog)
 
@@ -416,9 +416,9 @@ class InstallTests(unittest.TestCase):
         plan = install.build_plan(core, self.home, self.catalog)
         removed = {item["skill"] for item in plan if item["status"] == "archive-profile"}
 
-        self.assertIn("shipping-and-launch", removed)
+        self.assertIn("wizard", removed)
         install.apply_plan(core, plan, self.home)
-        self.assertFalse((self.home / ".agents" / "skills" / "shipping-and-launch").exists())
+        self.assertFalse((self.home / ".agents" / "skills" / "wizard").exists())
 
 
 if __name__ == "__main__":
