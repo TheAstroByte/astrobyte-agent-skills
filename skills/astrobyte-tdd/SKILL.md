@@ -32,3 +32,7 @@ Green is complete when the new test and affected tests pass without skips or wea
 Improve names, duplication, boundaries, and data shapes while keeping the loop green. Stop when the code is direct and the abstraction level matches existing needs.
 
 For empirical ML quality, keep code tests separate from experiment acceptance. A green training test proves the pipeline works; evaluation data proves the model improved.
+
+## Anti-patterns
+
+- **Mock drift:** a boundary mock returns, raises, or writes behavior the real dependency never would, so tests pass against behavior that does not exist. Derive boundary mocks from an independent source of truth (recorded response, docs/schemas/types, or contract test).
