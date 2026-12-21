@@ -34,7 +34,7 @@ class PortableProfileTests(unittest.TestCase):
         self.assertTrue(any("missing or unreadable generated resource" in error for error in validate_repository(self.root)))
         generate(self.root)
         agreement = self.root / "profiles/astrobyte/working-agreement.md"
-        agreement.write_text(agreement.read_text().replace("Use one reviewer.", "Use one independent reviewer."))
+        agreement.write_text(agreement.read_text().replace("standard changes use one reviewer", "standard changes use one independent reviewer"))
         self.assertTrue(any("stale generated resource" in error for error in validate_repository(self.root)))
         generate(self.root)
         self.assertEqual(validate_repository(self.root), [])

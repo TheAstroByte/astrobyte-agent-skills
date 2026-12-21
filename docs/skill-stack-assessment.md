@@ -2,6 +2,14 @@
 
 Assessment date: 19 August 2026
 
+## December 2026 stack refresh and Addy removal, 21 December 2026
+
+- Dropped all 11 `addyosmani/agent-skills` packages (moved to `superseded_skills`), collapsing `builder` and `full` to identical 35-skill profiles (37 cataloged skills total, including optional `to-spec` and `to-tickets`) and keeping concise accessibility and native browser-preview guidance in `astrobyte-mode/references/frontend.md`.
+- Synced `t3dotgg/tstack` (`7de017b` to `b4260d8`): added standalone `catch-up` (with no-push-to-`main` and quick approval on third-party repos for `DROP`) and folded fix-proof vs permanent CI test separation, incremental council verification, immediate `WIP:` draft conversion on pushback, pre-audit fixes, harness human-readable model attribution, scope-growth brakes, and `t3_thread_organize` (`settle`) into `astrobyte-workflows`.
+- Synced `mattpocock/skills` (`58af1d7` to `6634aff`, `v1.3.2`): refreshed `grilling`, `domain-modeling`, `prototype`, `handoff`, `retro`, and `wizard` (macOS `tput dim` and `.env` fixes), ported `tdd` mock drift into `astrobyte-tdd`, and updated `astrobyte-architect/references/audit.md`.
+- Synced `cursor/plugins` `pstack` (`60c641e` to `6e5454d`): added explicit-only `benchmark-checklist` and `astrobyte-formal-verify` (merging create and maintain without `/statechart` coupling), updated `typescript-best-practices`, `technical-writing` (1-minute PR body rule), and `unslop` (rules 32 to 33), and folded pstack eval, verification, show-work, interrogate, and principle upgrades into existing Astrobyte skills.
+- Codified lessons from recent operational, benchmark, and test-pruning work across `profiles/astrobyte/working-agreement.md`, `astrobyte-mode`, `astrobyte-review`, `astrobyte-tdd`, `hermetic-test-suites`, `astrobyte-verify-project`, `astrobyte-show-work`, `astrobyte-recall`, `astrobyte-architect`, `continual-improvement-check`, `pr-feedback-loop`, and `adapters/antigravity.md`.
+
 ## Matt Pocock refresh and additions, 3 December 2026
 
 Refreshed `mattpocock/skills` from `9c9f36cc` to `58af1d7` (`v1.3.1`, MIT):

@@ -11,7 +11,7 @@ Set only the options you want to override. For example, this delta selects Revie
   "schema_version": 1,
   "baseline": {
     "handle": "astrobyte",
-    "repository_version": "0.5.0"
+    "repository_version": "0.6.0"
   },
   "overrides": {
     "pr_workflows": {
