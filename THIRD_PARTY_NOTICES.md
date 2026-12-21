@@ -5,7 +5,7 @@ Selected skills are redistributed and occasionally adapted under their respectiv
 | Source | Pinned commit | Attribution | License | License copy |
 |---|---|---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `6634aff3416b6cd9cc6ac825ab68349096ff35eb` | Matt Pocock, 2026 | MIT | `licenses/mattpocock-skills-MIT.txt` |
-| [cursor/plugins, pstack](https://github.com/cursor/plugins/tree/main/pstack) | `60c641e4fad674784b30abcf9f8915dea39df38d` | Lauren Tan, 2026 | MIT | `licenses/pstack-MIT.txt` |
+| [cursor/plugins, pstack](https://github.com/cursor/plugins/tree/main/pstack) | `6e5454d3122958dd6a90e7299668a37cf2440ec3` | Lauren Tan, 2026 | MIT | `licenses/pstack-MIT.txt` |
 | [anthropics/skills, frontend-design](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) | `dbd4588f9e1033efb41dad4bef2f7947c8993d44` | Anthropic | Apache-2.0 | `skills/frontend-design/LICENSE.txt` |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414) | `b4260d887cf22bd26617cdf86847138577d46414` | Theo Browne, 2026 | MIT | `skills/astrobyte-workflows/LICENSE.tstack.txt` |
 

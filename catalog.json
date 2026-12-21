@@ -15,7 +15,7 @@
     "pstack": {
       "repository": "cursor/plugins",
       "path": "pstack",
-      "commit": "60c641e4fad674784b30abcf9f8915dea39df38d",
+      "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
       "license_file": "licenses/pstack-MIT.txt"
     },
     "anthropics": {
@@ -48,6 +48,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -61,7 +62,8 @@
       "retro",
       "writing-for-agents",
       "unslop",
-      "blast-radius"
+      "blast-radius",
+      "benchmark-checklist"
     ],
     "builder": [
       "astrobyte-mode",
@@ -78,6 +80,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -94,6 +97,7 @@
       "writing-for-agents",
       "unslop",
       "blast-radius",
+      "benchmark-checklist",
       "technical-writing",
       "typescript-best-practices",
       "frontend-design"
@@ -113,6 +117,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -129,6 +134,7 @@
       "writing-for-agents",
       "unslop",
       "blast-radius",
+      "benchmark-checklist",
       "technical-writing",
       "typescript-best-practices",
       "frontend-design"
@@ -275,6 +281,18 @@
       ]
     },
     "astrobyte-verify-project": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:create-verification-skill", "pstack:maintain-verification-skill"]},
+    "astrobyte-formal-verify": {
+      "source": "astrobyte",
+      "tier": "core",
+      "explicit_only": true,
+      "derived_from": [
+        "pstack:create-formal-verification-skill",
+        "pstack:maintain-formal-verification-skill"
+      ],
+      "runtime_resources": [
+        "agents/openai.yaml"
+      ]
+    },
     "astrobyte-show-work": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:show-me-your-work", "mattpocock:chief-of-staff"]},
     "astrobyte-review": {
       "source": "astrobyte",
@@ -329,6 +347,14 @@
     "writing-for-agents": {"source": "mattpocock", "tier": "core"},
     "unslop": {"source": "pstack", "tier": "core"},
     "blast-radius": {"source": "pstack", "tier": "core", "dependencies": ["unslop"]},
+    "benchmark-checklist": {
+      "source": "pstack",
+      "tier": "core",
+      "explicit_only": true,
+      "runtime_resources": [
+        "agents/openai.yaml"
+      ]
+    },
     "technical-writing": {"source": "pstack", "tier": "builder", "dependencies": ["unslop"]},
     "typescript-best-practices": {"source": "pstack", "tier": "builder"},
     "frontend-design": {"source": "anthropics", "tier": "builder", "runtime_resources": ["LICENSE.txt"], "verbatim": true},

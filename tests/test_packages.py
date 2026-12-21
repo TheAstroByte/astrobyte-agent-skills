@@ -37,7 +37,7 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("frontend-design", workflow)
         self.assertEqual(resolve_selection(self.catalog, ["diagnosing-bugs"]), ["diagnosing-bugs"])
         self.assertEqual(resolve_selection(self.catalog, ["frontend-design"]), ["frontend-design"])
-        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 33)
+        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 35)
         for profile in ("core", "builder", "full"):
             with self.subTest(profile=profile):
                 self.assertIn("astrobyte-workflows", self.catalog["profiles"][profile])
