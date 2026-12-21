@@ -25,7 +25,7 @@
     },
     "tstack": {
       "repository": "t3dotgg/tstack",
-      "commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "license_file": "skills/astrobyte-workflows/LICENSE.tstack.txt"
     }
   },
@@ -36,6 +36,7 @@
     "core": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -65,6 +66,7 @@
     "builder": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -99,6 +101,7 @@
     "full": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -328,6 +331,7 @@
     "blast-radius": {"source": "pstack", "tier": "core", "dependencies": ["unslop"]},
     "technical-writing": {"source": "pstack", "tier": "builder", "dependencies": ["unslop"]},
     "typescript-best-practices": {"source": "pstack", "tier": "builder"},
-    "frontend-design": {"source": "anthropics", "tier": "builder", "runtime_resources": ["LICENSE.txt"], "verbatim": true}
+    "frontend-design": {"source": "anthropics", "tier": "builder", "runtime_resources": ["LICENSE.txt"], "verbatim": true},
+    "catch-up": {"source": "tstack", "tier": "core"}
   }
 }
