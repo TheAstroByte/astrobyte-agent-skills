@@ -10,7 +10,7 @@ The user has asked for a **retrospective**. Suggest concrete improvements to the
 
 ## Steps
 
-1. Read `../writing-for-agents/SKILL.md` (or invoke `writing-for-agents`) for the writing style guide.
+1. Read `../writing-for-agents/SKILL.md` (or invoke `writing-for-agents`) for the style guide to steering files.
 
 2. Read the primary sources for the session the user specifies. This may mean inspecting session logs, transcripts, or git history on this machine. If the user does not specify a session, default to the current one.
 

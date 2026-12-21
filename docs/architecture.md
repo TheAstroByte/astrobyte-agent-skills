@@ -28,7 +28,7 @@ Configuration can narrow autonomy. Harness permissions and user authority remain
 - `unslop` is required in every profile. Other behavioral skills are selected during adoption.
 - Optional specialists are cataloged outside the default profiles and require an explicit personal or machine selection. A personal delta can carry the approved selection between machines. Selection does not configure third-party tools or grant runtime permissions.
 
-`builder` and `full` pair Anthropic's `frontend-design` with `frontend-ui-engineering`. The router's package-contained [frontend guidance](../skills/astrobyte-mode/references/frontend.md) orders design, implementation, and browser verification for new interfaces and deliberate visual redesigns, including prototypes. These specialists remain conditional for `core` and explicit workflow subsets. The standalone design package has no sibling dependencies.
+`builder` and `full` (currently identical) include Anthropic's `frontend-design`. The router's package-contained [frontend guidance](../skills/astrobyte-mode/references/frontend.md) orders design, implementation, and browser verification for new interfaces and deliberate visual redesigns, including prototypes. `frontend-design` remains conditional for `core` and explicit workflow subsets. The standalone design package has no sibling dependencies.
 
 ## Package dependencies
 
@@ -36,7 +36,7 @@ Configuration can narrow autonomy. Harness permissions and user authority remain
 
 Validation checks hard dependency closure, unknown names, cycles, and all profiles. It validates required files and Markdown references throughout each skill package, excluding fenced project examples. Runtime resources and symlinks must stay inside the copied package. Tests validate copies outside the source checkout. Management skills explicitly require source access and disable automatic model invocation; runtime workflows do not trigger management automatically.
 
-The architect's API specialist and the security skill's `diagnosing-bugs` procedure for privacy incidents are conditional. The security skill's observability reference is a suggestion. External tools remain runtime capabilities to check, not sibling skill dependencies. The installed router's [dependency guidance](../skills/astrobyte-mode/references/dependencies.md) explains when to request missing packages. Standalone specialists carry local steps where another skill is unnecessary. Repository validation rejects cataloged retired skill names in packaged Markdown instructions.
+`frontend-design` is conditional for `astrobyte-mode`. External tools remain runtime capabilities to check, not sibling skill dependencies. The installed router's [dependency guidance](../skills/astrobyte-mode/references/dependencies.md) explains when to request missing packages. Standalone specialists carry local steps where another skill is unnecessary. Repository validation rejects cataloged retired skill names in packaged Markdown instructions.
 
 ## Personal and machine policy
 

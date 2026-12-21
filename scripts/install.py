@@ -408,11 +408,12 @@ def validate_optional_skills(names: Any, catalog: dict[str, Any]) -> list[str]:
     if len(names) != len(set(names)):
         raise ValueError("optional_skills must not contain duplicates")
     allowed = {name for name, info in catalog["skills"].items() if info.get("tier") == "optional"}
-    # Keep old selections valid, including explicit subsets that rely on this entry.
-    unknown = sorted(set(names) - allowed - {"astrobyte-workflows"})
+    retired = set(catalog.get("superseded_skills", []))
+    # Keep old selections valid, including promoted workflows and retired optional packages.
+    unknown = sorted(set(names) - allowed - {"astrobyte-workflows"} - retired)
     if unknown:
         raise ValueError(f"Unknown optional_skills: {', '.join(unknown)}")
-    return names
+    return [name for name in names if name not in retired]
 
 
 def validate_answers(answers: dict[str, Any], catalog: dict[str, Any]) -> dict[str, Any]:
@@ -904,7 +905,12 @@ def apply_plan(
     backups: list[str] = []
     prior_manifest = read_manifest(home)
     prior_targets = prior_manifest.get("targets", {})
-    targets: dict[str, Any] = dict(prior_targets) if preserve_existing else {}
+    retired = set(load_json(CATALOG_PATH).get("superseded_skills", []))
+    targets: dict[str, Any] = (
+        {raw: meta for raw, meta in prior_targets.items() if meta.get("skill") not in retired}
+        if preserve_existing
+        else {}
+    )
 
     for item in plan:
         target = Path(item["target"])

@@ -40,7 +40,7 @@ Execution is complete when every acceptance claim points to observed evidence.
 
 ## Report
 
-Lead operator reports with the outcome, changed artifacts, and observed verification. Include unresolved decisions or next actions only when they matter to the requested result. Apply `unslop` to prose. Create a handoff when another harness or session must continue.
+Lead operator reports with the outcome, changed artifacts, and observed verification. Include unresolved decisions or next actions only when they matter to the requested result. Refer to skills by backticked skill name in prose instead of linking every `SKILL.md` file. Apply `unslop` to prose. Create a handoff when another harness or session must continue.
 
 For PR descriptions and comments, describe the concrete problem, resulting behavior, relevant verification, and code risks. Follow the repository's template. Invoking this skill or requesting a demo PR does not request workflow narration. Keep skill names, mode selection, configuration paths, onboarding advice, commit-identity mechanics, and explanations of how this workflow shaped the run out of PR text unless the change itself concerns them or the operator requests them. Report setup failures and attribution blockers directly to the operator before publishing. Preserve material verification limits such as tests that could not run. Recommend follow-up work only when supported by the change, rather than adding speculative CI or setup suggestions.
 

@@ -12,12 +12,14 @@ Complete when actionable findings are prioritized and unsupported concerns are f
 
 ## Long or unattended run
 
-1. Set the target, budget, stop conditions, checkpoint interval, and authority boundary.
+1. Set the target, budget, stop conditions, check-in cadence, and authority boundary. Confirm schedule cadence, event scope (for example releases-only vs commits), and soft time windows vs hard cutoffs before creating monitors or recurring schedules.
 2. Create resumable state and an `astrobyte-show-work` decision trail.
-3. Use idempotent steps and isolated outputs.
-4. Checkpoint verified wins. Stop on repeated unexplained failure, exhausted budget, or a decision requiring new authority.
-5. Keep routine progress in artifacts or process logs. After acknowledging the start, interrupt the operator only for a requested status, a decision, a blocker, a safety issue, or a configured budget threshold. Send one verified completion report by default.
-6. Leave the workspace and next action explicit.
+3. Use idempotent steps, isolated outputs, and stateless monitors: never bind a scheduled monitor to an ephemeral PTY or session ID; probe live PID, state files, checkpoint mtimes, or log files instead. Distinguish monitor-probe failure from target-process failure so a missing session handle never falsely pauses a healthy worker.
+4. Syntax-check and dry-run unattended runner scripts (avoiding fragile inline quote-escaped log parsers) and emit an alert on unexpected early exit. On macOS, tie sleep prevention to the target PID (`caffeinate -i -m -s -w <PID>`).
+5. Prefer stall or no-progress detection (repeated compactions with zero edits, repeated identical file reads, or zero-edit premature exits) over arbitrary wall-clock timeouts that kill actively progressing runs. After crashes or server restarts, sweep orphan child processes and inspect saved work state before discarding progress. Honor battery, memory, and quiet-hours constraints for local GPU workloads.
+6. Checkpoint verified wins. Stop on repeated unexplained failure, exhausted budget, or a decision requiring new authority.
+7. Keep routine progress in artifacts or process logs, and keep scheduled-task prompts updated as milestones finish. After acknowledging the start, interrupt the operator only for a requested check-in cadence, a decision, a blocker, a safety issue, or a configured budget threshold. Send one verified completion report by default.
+8. Leave the workspace and next action explicit.
 
 Complete at the target or a declared stop condition, with enough state for another agent to resume safely and without requiring the operator to watch the run.
 

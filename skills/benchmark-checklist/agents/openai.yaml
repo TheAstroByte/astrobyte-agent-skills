@@ -1,0 +1,5 @@
+interface:
+  display_name: "Benchmark Checklist"
+  short_description: "Vet performance and eval measurements before reporting them"
+policy:
+  allow_implicit_invocation: false

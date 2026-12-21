@@ -92,7 +92,7 @@ class BootstrapTests(unittest.TestCase):
         preferences = {
             "schema_version": 1,
             "baseline": {"handle": "astrobyte", "repository_version": "0.5.0"},
-            "overrides": {"optional_skills": ["git-workflow-and-versioning"]},
+            "overrides": {"optional_skills": ["to-spec"]},
         }
         install.atomic_json_write(self.state / "preferences.json", preferences)
         install.main([

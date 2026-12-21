@@ -5,8 +5,8 @@
 1. Name the user-visible outcome and the primary data shape.
 2. Inspect existing seams and public contracts.
 3. Use `astrobyte-architect` when the work crosses a meaningful boundary.
-4. Ship one pull request by default. When the feature spans separable components, sketch the series first: one line per pull request, in dependency order, smallest viable pull request first. Confirm the sketch with the operator.
-5. Plan, build, review, and open each pull request one at a time, and stop for the operator after each one. Plan the next pull request in detail only after the previous one merges. Name the files that pull request may touch. The review checks the diff against that list.
+4. Ship one pull request by default. When the feature spans separable components, sketch the series first: one line per pull request, in dependency order, smallest viable pull request first, and ask the operator whether they want serial PRs (pause after each) or a PR stack. Confirm the sketch with the operator. Use an isolated git worktree when another session holds dirty edits in the main checkout.
+5. Keep each slice narrow (roughly 8 to 10 files max; split larger sweeps such as CSS tokens before component edits so slices finish inside build timeouts). For serial PRs, plan, build, review, and open one PR at a time. For a pre-approved multi-slice spec, low-risk slices may proceed to staging with one end-of-spec review, pausing mid-series only for schema, auth, cost, or external publication boundaries. Name the files each unit may touch and check the diff against that list.
 6. When a reviewer or the repository points to an existing implementation, copy it and prove the copy with a diff against the source.
 7. Implement a thin vertical slice (tracer bullet) through storage, logic, API, and UI as required, declaring explicit blocking edges between dependent slices so each slice is independently verifiable.
 8. Validate untrusted input at boundaries and preserve authorization, provenance, and error contracts.
@@ -16,7 +16,7 @@ Complete when the requested path works end to end and adjacent contracts remain 
 
 ## Bug
 
-1. Reproduce the symptom with the smallest trustworthy loop.
+1. Reproduce the symptom with the smallest trustworthy loop. When server logs or SSH are unavailable (external-only diagnosis), pause competing retries and isolate via auth, malformed-input, method, and timing probes (`401`/`400`/`405`/`404`/`500`, TCP vs TLS vs HTTP) plus live read-only API inspection before asking the operator for `sudo` or credentials.
 2. Minimize the failing input or path.
 3. Form competing hypotheses and instrument the discriminator.
 4. Trace the cause across boundaries instead of patching the last visible symptom.

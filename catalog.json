@@ -9,19 +9,14 @@
     },
     "mattpocock": {
       "repository": "mattpocock/skills",
-      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "license_file": "licenses/mattpocock-skills-MIT.txt"
     },
     "pstack": {
       "repository": "cursor/plugins",
       "path": "pstack",
-      "commit": "60c641e4fad674784b30abcf9f8915dea39df38d",
+      "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
       "license_file": "licenses/pstack-MIT.txt"
-    },
-    "addyosmani": {
-      "repository": "addyosmani/agent-skills",
-      "commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
-      "license_file": "licenses/addyosmani-agent-skills-MIT.txt"
     },
     "anthropics": {
       "repository": "anthropics/skills",
@@ -30,7 +25,7 @@
     },
     "tstack": {
       "repository": "t3dotgg/tstack",
-      "commit": "7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd",
+      "commit": "b4260d887cf22bd26617cdf86847138577d46414",
       "license_file": "skills/astrobyte-workflows/LICENSE.tstack.txt"
     }
   },
@@ -41,6 +36,7 @@
     "core": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -52,6 +48,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -65,11 +62,13 @@
       "retro",
       "writing-for-agents",
       "unslop",
-      "blast-radius"
+      "blast-radius",
+      "benchmark-checklist"
     ],
     "builder": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -81,6 +80,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -97,18 +97,15 @@
       "writing-for-agents",
       "unslop",
       "blast-radius",
+      "benchmark-checklist",
       "technical-writing",
       "typescript-best-practices",
-      "api-and-interface-design",
-      "browser-testing-with-devtools",
-      "frontend-ui-engineering",
-      "frontend-design",
-      "security-and-hardening",
-      "source-driven-development"
+      "frontend-design"
     ],
     "full": [
       "astrobyte-mode",
       "astrobyte-workflows",
+      "catch-up",
       "astrobyte-project-startup",
       "astrobyte-git-identity",
       "adopt-skill-stack",
@@ -120,6 +117,7 @@
       "hermetic-test-suites",
       "astrobyte-architect",
       "astrobyte-verify-project",
+      "astrobyte-formal-verify",
       "astrobyte-show-work",
       "astrobyte-review",
       "astrobyte-recall",
@@ -136,33 +134,35 @@
       "writing-for-agents",
       "unslop",
       "blast-radius",
+      "benchmark-checklist",
       "technical-writing",
       "typescript-best-practices",
-      "api-and-interface-design",
-      "browser-testing-with-devtools",
-      "frontend-ui-engineering",
-      "frontend-design",
-      "security-and-hardening",
-      "source-driven-development",
-      "ci-cd-and-automation",
-      "deprecation-and-migration",
-      "observability-and-instrumentation",
-      "performance-optimization",
-      "shipping-and-launch"
+      "frontend-design"
     ]
   },
   "renamed_skills": {"astrobyte-pr-workflows": "astrobyte-workflows"},
   "superseded_skills": [
+    "api-and-interface-design",
+    "browser-testing-with-devtools",
+    "ci-cd-and-automation",
     "code-review-and-quality",
     "code-simplification",
     "context-engineering",
     "debugging-and-error-recovery",
+    "deprecation-and-migration",
     "documentation-and-adrs",
     "doubt-driven-development",
+    "frontend-ui-engineering",
+    "git-workflow-and-versioning",
     "idea-refine",
     "incremental-implementation",
     "interview-me",
+    "observability-and-instrumentation",
+    "performance-optimization",
     "planning-and-task-breakdown",
+    "security-and-hardening",
+    "shipping-and-launch",
+    "source-driven-development",
     "spec-driven-development",
     "test-driven-development",
     "using-agent-skills"
@@ -219,9 +219,7 @@
         "unslop"
       ],
       "conditional_dependencies": [
-        {"skill": "frontend-design", "when": "Creating a user-facing interface or deliberately changing its visual design, including prototypes and design-only requests"},
-        {"skill": "frontend-ui-engineering", "when": "Implementing a new or visually redesigned user-facing interface"},
-        {"skill": "browser-testing-with-devtools", "when": "Verifying an implemented interface with an available Chrome DevTools MCP connection"}
+        {"skill": "frontend-design", "when": "Creating a user-facing interface or deliberately changing its visual design, including prototypes and design-only requests"}
       ],
       "runtime_resources": [
         "references/baseline.json",
@@ -278,17 +276,23 @@
       "dependencies": [
         "codebase-design"
       ],
-      "conditional_dependencies": [
-        {
-          "skill": "api-and-interface-design",
-          "when": "Designing a public HTTP or GraphQL contract"
-        }
-      ],
       "runtime_resources": [
         "references/audit.md"
       ]
     },
     "astrobyte-verify-project": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:create-verification-skill", "pstack:maintain-verification-skill"]},
+    "astrobyte-formal-verify": {
+      "source": "astrobyte",
+      "tier": "core",
+      "explicit_only": true,
+      "derived_from": [
+        "pstack:create-formal-verification-skill",
+        "pstack:maintain-formal-verification-skill"
+      ],
+      "runtime_resources": [
+        "agents/openai.yaml"
+      ]
+    },
     "astrobyte-show-work": {"source": "astrobyte", "tier": "core", "derived_from": ["pstack:show-me-your-work", "mattpocock:chief-of-staff"]},
     "astrobyte-review": {
       "source": "astrobyte",
@@ -343,43 +347,17 @@
     "writing-for-agents": {"source": "mattpocock", "tier": "core"},
     "unslop": {"source": "pstack", "tier": "core"},
     "blast-radius": {"source": "pstack", "tier": "core", "dependencies": ["unslop"]},
+    "benchmark-checklist": {
+      "source": "pstack",
+      "tier": "core",
+      "explicit_only": true,
+      "runtime_resources": [
+        "agents/openai.yaml"
+      ]
+    },
     "technical-writing": {"source": "pstack", "tier": "builder", "dependencies": ["unslop"]},
     "typescript-best-practices": {"source": "pstack", "tier": "builder"},
-    "api-and-interface-design": {"source": "addyosmani", "tier": "builder"},
-    "browser-testing-with-devtools": {"source": "addyosmani", "tier": "builder"},
-    "ci-cd-and-automation": {"source": "addyosmani", "tier": "full"},
-    "deprecation-and-migration": {"source": "addyosmani", "tier": "full"},
-    "frontend-ui-engineering": {"source": "addyosmani", "tier": "builder"},
     "frontend-design": {"source": "anthropics", "tier": "builder", "runtime_resources": ["LICENSE.txt"], "verbatim": true},
-    "git-workflow-and-versioning": {
-      "source": "addyosmani",
-      "tier": "optional",
-      "suggestions": [
-        {
-          "skill": "api-and-interface-design",
-          "when": "Assessing whether a contract change breaks consumers"
-        }
-      ]
-    },
-    "observability-and-instrumentation": {"source": "addyosmani", "tier": "full"},
-    "performance-optimization": {"source": "addyosmani", "tier": "full"},
-    "security-and-hardening": {
-      "source": "addyosmani",
-      "tier": "builder",
-      "suggestions": [
-        {
-          "skill": "observability-and-instrumentation",
-          "when": "Applying the related telemetry privacy guidance"
-        }
-      ],
-      "conditional_dependencies": [
-        {
-          "skill": "diagnosing-bugs",
-          "when": "Investigating the cause of a privacy incident"
-        }
-      ]
-    },
-    "shipping-and-launch": {"source": "addyosmani", "tier": "full"},
-    "source-driven-development": {"source": "addyosmani", "tier": "builder"}
+    "catch-up": {"source": "tstack", "tier": "core"}
   }
 }

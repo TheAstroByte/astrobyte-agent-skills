@@ -20,7 +20,7 @@ class PRWorkflowStateTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.state = self.root / "state"
         self.env = {key: value for key, value in os.environ.items() if not key.startswith("ASTROBYTE_") and key != "PYTHONPATH"}
         self.env["HOME"] = str(self.root / "empty-home")

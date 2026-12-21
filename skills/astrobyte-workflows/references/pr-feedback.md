@@ -8,7 +8,7 @@ The saved policy never replaces live branch requirements or human decisions. Bot
 
 ## File or update a PR
 
-Use the existing publication gate and Git attribution. Inspect the current diff against the actual base and check for an existing PR on the branch. Follow repository title, PR template, and draft conventions. Use [PR body guide](pr-body.md) non-destructively to structure visual summaries, before/after evidence, and merge danger (one-way vs two-way door and blast radius) inside the repository's template or as the default layout when none exists. Inspect publishing content for private details. Add no council score table, internal workflow narration, or guessed model identity.
+Use the existing publication gate and Git attribution. Inspect the current diff against the actual base and check for an existing PR on the branch. Follow repository title, PR template, and draft conventions. Use [PR body guide](pr-body.md) non-destructively to structure visual summaries, before/after evidence, and merge danger (one-way vs two-way door and blast radius) inside the repository's template or as the default layout when none exists. Note verification proof directly (`Tests kept: none` when no permanent test cleared the bar). Inspect publishing content for private details. Add no council score table, internal workflow narration, or guessed model identity.
 
 Posting a PR or reply needs authority from the requested task. Creating a PR does not by itself request continuous monitoring; a finish or babysit operation does.
 
@@ -22,4 +22,4 @@ Handle only new or unresolved actionable evidence inside the approved contract. 
 
 ## Reply to findings
 
-Lead with the disposition and cite the code, check, or reproduction. Keep the reply concise and distinguish observations from judgment. Use verified public model or product attribution when the repository or operator requests it. Check private details, preview Markdown, and verify the posted response URL before marking a response as delivered or resolving a thread. Resolve human review requirements only through their actual authorized decision process.
+Lead with the disposition and cite the code, check, or reproduction. Keep the reply concise and distinguish observations from judgment. When model or product attribution is requested, use the human-readable model name reported by the harness, runtime info, or model catalog rather than a raw slug; treat harness-reported model names as public by default and never omit or replace a known model name just because it is newer than training cutoff. Fall back to the harness name only when no model identity is exposed, and never guess. Check private details, preview Markdown, and verify the posted response URL before marking a response as delivered or resolving a thread. Resolve human review requirements only through their actual authorized decision process.

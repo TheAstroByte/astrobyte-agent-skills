@@ -133,11 +133,11 @@ class PreferenceTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
 
     def test_personal_optional_selection_updates_and_removes_only_that_selection(self) -> None:
-        self.preferences["overrides"]["optional_skills"] = ["git-workflow-and-versioning"]
+        self.preferences["overrides"]["optional_skills"] = ["to-spec"]
         self.path.write_text(json.dumps(self.preferences))
         self.assertEqual(self.apply("--preferences", str(self.path)), 0)
         skills = self.home / ".cursor/skills"
-        optional = skills / "git-workflow-and-versioning"
+        optional = skills / "to-spec"
         unrelated = skills / "unrelated-local-skill"
         unrelated.mkdir()
         (unrelated / "SKILL.md").write_text("User-owned skill")
@@ -149,12 +149,12 @@ class PreferenceTests(unittest.TestCase):
         self.path.write_text(json.dumps(self.preferences))
         self.assertEqual(self.apply("--preferences", str(self.path)), 0)
         self.assertTrue(optional.is_dir())
-        self.assertEqual(install.load_json(self.state / "config.json")["optional_skills"], ["git-workflow-and-versioning"])
+        self.assertEqual(install.load_json(self.state / "config.json")["optional_skills"], ["to-spec"])
         self.preferences["overrides"]["optional_skills"] = []
         self.path.write_text(json.dumps(self.preferences))
         self.assertEqual(self.apply("--preferences", str(self.path)), 0)
         self.assertFalse(optional.exists())
-        self.assertTrue(list((self.state / "backups").rglob("git-workflow-and-versioning/SKILL.md")))
+        self.assertTrue(list((self.state / "backups").rglob("to-spec/SKILL.md")))
         self.assertEqual((unrelated / "SKILL.md").read_text(), "User-owned skill")
         self.assertEqual(install.load_json(self.state / "config.json")["custom_preference"], "preserve")
         self.assertEqual(self.apply(), 0)
@@ -162,7 +162,7 @@ class PreferenceTests(unittest.TestCase):
 
     def test_combined_answer_file_and_personal_delta_preserve_machine_choices(self) -> None:
         self.preferences["overrides"].update({
-            "optional_skills": ["git-workflow-and-versioning"],
+            "optional_skills": ["to-spec"],
             "pr_workflows": {"review_method": "review-loop", "council_round_limit": 3, "t3": False},
         })
         self.path.write_text(json.dumps(self.preferences))
@@ -178,7 +178,7 @@ class PreferenceTests(unittest.TestCase):
         config = install.load_json(self.state / "config.json")
         self.assertEqual(config["delivery_mode"], "prototype")
         self.assertEqual(config["max_parallel_workers"], 1)
-        self.assertEqual(config["optional_skills"], ["git-workflow-and-versioning"])
+        self.assertEqual(config["optional_skills"], ["to-spec"])
         self.assertNotIn("pr_workflows", config)
         self.assertEqual(config["harnesses"], ["codex", "opencode"])
         self.assertEqual(install.load_json(self.state / "preferences.json"), self.preferences)
@@ -198,7 +198,7 @@ class PreferenceTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
 
     def test_current_machine_optional_choice_overrides_personal_selection(self) -> None:
-        self.preferences["overrides"]["optional_skills"] = ["git-workflow-and-versioning"]
+        self.preferences["overrides"]["optional_skills"] = ["to-spec"]
         answers = install.resolve_install_answers(
             self.home, self.profile, ["cursor"], self.preferences,
             {"harnesses": ["cursor"], "optional_skills": []},
@@ -215,14 +215,14 @@ class PreferenceTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
 
     def test_catalog_can_opt_an_optional_package_into_portable_preferences(self) -> None:
-        self.preferences["overrides"]["optional_skills"] = ["git-workflow-and-versioning"]
+        self.preferences["overrides"]["optional_skills"] = ["to-spec"]
         answers = install.quick_answers(self.home, self.profile, ["cursor"], self.preferences)
         answers["portable_preferences"] = True
         catalog = copy.deepcopy(self.catalog)
-        catalog["skills"]["git-workflow-and-versioning"]["portable_preferences"] = True
+        catalog["skills"]["to-spec"]["portable_preferences"] = True
         plan = install.build_plan(answers, self.home, catalog)
         install.apply_plan(answers, plan, self.home, preserve_existing=True)
-        path = self.home / ".cursor/skills/git-workflow-and-versioning/references/preferences.json"
+        path = self.home / ".cursor/skills/to-spec/references/preferences.json"
         self.assertEqual(install.load_json(path), self.preferences)
 
     def test_personal_workflow_policy_updates_without_becoming_machine_override(self) -> None:

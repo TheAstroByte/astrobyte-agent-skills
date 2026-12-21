@@ -16,7 +16,7 @@ Run the operation the operator requests. Installing this package, mentioning a c
 
 | Operation | Procedure |
 | --- | --- |
-| `full-stop`, `full-send` | [Finish the task](references/finish.md). Both names currently leave work unmerged. |
+| `full-stop`, `full-send` | [Finish the task](references/finish.md). Both names leave work unmerged; `full-stop` also matches a closing `"Full stop."`. |
 | `review-loop` | [Run scoped independent review](references/review-loop.md). |
 | `council` | [Select and run council](references/council.md). |
 | `takeover`, `modernize` | [Continue existing work](references/continuation.md). |
@@ -30,4 +30,6 @@ Use [T3 integration](references/t3.md) only when the effective `t3` option is tr
 
 Finish with the observed result, exact current revision when relevant, verification, and any remaining decision. Keep internal review ledgers and model statistics in the operator report rather than routine PR prose.
 
-Adapted from [the reviewed tstack source](https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd). Keep its [source license](LICENSE.tstack.txt) with this package.
+For stale-thread triage (`DROP` vs `CONTINUE`), use the standalone `catch-up` skill.
+
+Adapted from [the reviewed tstack source](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414). Keep its [source license](LICENSE.tstack.txt) with this package.

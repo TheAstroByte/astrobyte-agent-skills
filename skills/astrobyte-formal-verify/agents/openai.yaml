@@ -1,0 +1,5 @@
+interface:
+  display_name: "Astrobyte Formal Verify"
+  short_description: "Create or maintain project-local formal verification checks"
+policy:
+  allow_implicit_invocation: false

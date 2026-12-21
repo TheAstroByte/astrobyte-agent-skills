@@ -43,7 +43,7 @@ End with a **Top recommendation** naming which candidate to tackle first and why
 
 ## 4. Grill and settle the chosen candidate
 
-Once the operator picks a candidate, run `grilling` to walk the decision tree (constraints, dependencies, deepened interface, seam, surviving tests). If `grilling` or `domain-modeling` is not installed in a minimal subset, walk the same structured question rounds and inline `GLOSSARY.md` / `docs/adr/` updates directly.
+Once the operator picks a candidate, load `grilling` and `domain-modeling` together at the start of the loop to walk the decision tree (constraints, dependencies, deepened interface, seam, surviving tests). If `grilling` or `domain-modeling` is not installed in a minimal subset, walk the same structured question rounds and inline `GLOSSARY.md` / `docs/adr/` updates directly.
 
 Update domain artifacts inline as decisions crystallize (following `domain-modeling`):
 

@@ -34,13 +34,10 @@ class PackageTests(unittest.TestCase):
         self.assertIn("astrobyte-git-identity", workflow)
         self.assertIn("codebase-design", workflow)
         self.assertNotIn("adopt-skill-stack", workflow)
-        self.assertNotIn("api-and-interface-design", workflow)
         self.assertNotIn("frontend-design", workflow)
-        self.assertNotIn("frontend-ui-engineering", workflow)
-        self.assertNotIn("browser-testing-with-devtools", workflow)
         self.assertEqual(resolve_selection(self.catalog, ["diagnosing-bugs"]), ["diagnosing-bugs"])
         self.assertEqual(resolve_selection(self.catalog, ["frontend-design"]), ["frontend-design"])
-        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 42)
+        self.assertEqual(len(resolve_selection(self.catalog, self.catalog["profiles"]["full"])), 35)
         for profile in ("core", "builder", "full"):
             with self.subTest(profile=profile):
                 self.assertIn("astrobyte-workflows", self.catalog["profiles"][profile])
@@ -54,7 +51,6 @@ class PackageTests(unittest.TestCase):
             with self.subTest(profile=profile):
                 selected = resolve_selection(self.catalog, self.catalog["profiles"][profile])
                 self.assertIn("frontend-design", selected)
-                self.assertIn("frontend-ui-engineering", selected)
         self.assertNotIn("frontend-design", resolve_selection(self.catalog, self.catalog["profiles"]["core"]))
         package = self.root / "frontend-design"
         shutil.copytree(install.REPO_ROOT / "skills/frontend-design", package)
@@ -124,7 +120,6 @@ class PackageTests(unittest.TestCase):
             "full": (["--profile", "full"], {
                 "diagnosing-bugs": ["licenses/mattpocock-skills-MIT.txt"],
                 "unslop": ["licenses/pstack-MIT.txt"],
-                "api-and-interface-design": ["licenses/addyosmani-agent-skills-MIT.txt"],
                 "frontend-design": ["skills/frontend-design/LICENSE.txt"],
                 "astrobyte-mode": ["LICENSE"],
             }),
@@ -181,9 +176,9 @@ class PackageTests(unittest.TestCase):
             self.assertFalse((home / ".cursor/skills/astrobyte-mode").exists())
             self.assertEqual(install.main([*args, "--skills", "astrobyte-mode"]), 0)
             self.assertTrue((home / ".cursor/skills/astrobyte-review/SKILL.md").is_file())
-            self.assertFalse((home / ".cursor/skills/api-and-interface-design").exists())
+            self.assertFalse((home / ".cursor/skills/frontend-design").exists())
             self.assertEqual(install.main([*args, "--profile", "full"]), 0)
-            self.assertTrue((home / ".cursor/skills/api-and-interface-design/SKILL.md").is_file())
+            self.assertTrue((home / ".cursor/skills/frontend-design/SKILL.md").is_file())
             self.assertNotIn("selected_skills", install.load_json(state / "config.json"))
             self.assertEqual(unrelated.read_text(), "Keep me")
 

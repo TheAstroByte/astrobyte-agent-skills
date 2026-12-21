@@ -28,6 +28,8 @@ Produce:
 
 Architecture is complete when implementation can proceed without inventing a second source of truth or an unresolved ownership boundary.
 
-For detailed module vocabulary, use `codebase-design`. For public HTTP or GraphQL contracts, also use `api-and-interface-design`. If that conditional specialist is unavailable, report the missing capability and request its installation before applying that branch. Other architecture tasks do not need it.
+For AI-shaped features, explicitly settle the deterministic-vs-LLM boundary, error tolerance, fallback behavior, and 1 to 3 critical-error invariants before specifying prompts or model calls. For larger agentic systems, keep three non-overlapping artifacts (locked intent, one living spec, and locked domain/eval examples) and split headless worker enforcement into three layers: deterministic sensors first, minimal versioned prompts second, and one cold independent review third.
+
+For detailed module vocabulary, use `codebase-design`. For public HTTP or GraphQL contracts, state explicit request/response schemas, versioning, pagination, and error contracts directly.
 
 When the operator explicitly asks for an architecture audit or deepening scan of an existing codebase, follow [architecture audit mode](references/audit.md).
