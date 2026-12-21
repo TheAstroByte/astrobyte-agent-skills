@@ -420,6 +420,36 @@ class InstallTests(unittest.TestCase):
         install.apply_plan(core, plan, self.home)
         self.assertFalse((self.home / ".agents" / "skills" / "wizard").exists())
 
+    def test_quick_update_handles_retired_optional_skill_and_preserves_files(self) -> None:
+        self.assertEqual(install.main(["--quick", "--harnesses", "cursor", "--home", str(self.home), "--yes"]), 0)
+        retired = self.home / ".cursor" / "skills" / "git-workflow-and-versioning"
+        retired.mkdir(parents=True)
+        (retired / "SKILL.md").write_text("previous optional skill\n", encoding="utf-8")
+        config = install.load_json(self.state / "config.json")
+        config["optional_skills"] = ["git-workflow-and-versioning"]
+        install.atomic_json_write(self.state / "config.json", config)
+        preferences = {
+            "schema_version": 1,
+            "baseline": {"handle": "astrobyte", "repository_version": self.catalog["repository_version"]},
+            "overrides": {"optional_skills": ["git-workflow-and-versioning"]},
+        }
+        install.atomic_json_write(self.state / "preferences.json", preferences)
+        manifest = install.read_manifest(self.home)
+        manifest["targets"][str(retired)] = {
+            "skill": "git-workflow-and-versioning",
+            "hash": install.tree_hash(retired),
+            "source_hash": "retired-source-hash",
+            "harnesses": ["cursor"],
+        }
+        install.atomic_json_write(self.state / "install-manifest.json", manifest)
+
+        self.assertEqual(install.main(["--quick", "--harnesses", "cursor", "--home", str(self.home), "--yes"]), 0)
+        self.assertEqual((retired / "SKILL.md").read_text(encoding="utf-8"), "previous optional skill\n")
+        self.assertEqual(install.load_json(self.state / "config.json")["optional_skills"], [])
+        self.assertEqual(install.load_json(self.state / "preferences.json")["overrides"]["optional_skills"], [])
+        self.assertNotIn(str(retired), install.read_manifest(self.home)["targets"])
+        self.assertEqual(install.check_install(self.home), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

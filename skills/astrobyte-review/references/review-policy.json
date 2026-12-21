@@ -1,6 +1,6 @@
 {
   "baseline": {
-    "content_sha256": "901704f1a70165b4fb4c475bb6b11e72656b57f05b54d10589238b349d00bb3f",
+    "content_sha256": "934aec573a4175cc12c64a0f424cff2afc41c22bef6268785e95b13fd3b16558",
     "handle": "astrobyte",
     "repository_version": "0.6.0",
     "source_agreement": "profiles/astrobyte/working-agreement.md",
@@ -17,7 +17,7 @@
     "skill_update_policy": "manual-reviewed"
   },
   "review": {
-    "instructions": "Strongly recommend and prefer the newest GPT Sol model the harness offers for independent read-only review, at the harness default reasoning level. If Sol is unavailable, ask the operator to choose another available independent read-only reviewer. An explicit reviewer requirement remains binding; report review pending when it cannot be met or no independent route exists. Choose the implementation model per task, and never inherit the builder model silently into evaluator or judge seats.\n\nScale review weight to change size and consequence: tiny or inconsequential edits may skip independent review or use one lightweight check; standard changes use one reviewer; high-risk or broad changes add a second reviewer or an explicit council. Filter review findings against the active threat model and delivery mode, fixing real bugs, data loss, and realistic security bypasses while rejecting speculative edge cases that pile on defensive complexity. Allow up to three rounds for concrete narrow bugs, and pause after Round 1 to check with the operator if fixes expand the diff past ~20% or repeat denylist patches.\n\nRun this review gate before an agent-created pull request or push in durable and production modes."
+    "instructions": "Strongly recommend and prefer the newest GPT Sol model the harness offers for independent read-only review, at the harness default reasoning level. If Sol is unavailable, ask the operator to choose another available independent read-only reviewer. An explicit reviewer requirement remains binding; report review pending when it cannot be met or no independent route exists. Choose the implementation model per task, and never inherit the builder model silently into evaluator or judge seats.\n\nScale review depth to change size and consequence while preserving a current independent `PASS` for every agent-created pull request or push in durable and production modes: tiny or inconsequential edits use one lightweight independent check (skipping the gate only in `explore`/`prototype` modes or when the operator explicitly waives it); standard changes use one reviewer; high-risk or broad changes add a second reviewer or an explicit council. Filter review findings against the active threat model and delivery mode, fixing real bugs, data loss, and realistic security bypasses while rejecting speculative edge cases that pile on defensive complexity. Allow up to three rounds for concrete narrow bugs, and pause after Round 1 to check with the operator if fixes expand the diff past ~20% or repeat denylist patches.\n\nRun this review gate before an agent-created pull request or push in durable and production modes."
   },
   "schema_version": 1
 }

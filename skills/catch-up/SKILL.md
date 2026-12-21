@@ -7,7 +7,11 @@ description: Trigger when the user says 'catch up' or 'catch me up' to triage an
 
 Get the user back into flow on an existing thread with minimal cognitive load, or clear it out if the work is no longer needed.
 
-Never push to `main` (or the default branch), force-push `main`, or merge or close a teammate's PR. Keep GitHub comments concise, evidence-backed, and free of private details, using verified human-readable model attribution only when requested.
+An explicit `"catch up"` or `"catch me up"` request authorizes:
+- On **CONTINUE**: checking base-branch drift, rebasing an existing feature branch onto freshly fetched base, verifying preserved intent with `git range-diff`, running focused checks, and pushing that feature branch with `--force-with-lease` when no rewrite or new behavior change is introduced (new behavior changes or rewrites still stop for review and publication gates).
+- On **DROP**: executing the close, notify, cleanup, and settle steps below on repositories owned by the operator. On external or third-party repositories not owned by the operator (or whenever ownership is unclear), present a brief summary of the proposed actions and ask for a quick approval before closing, commenting, or settling.
+
+If the user is only asking a read-only status question without wanting mutations, default to reporting the ELI5 without pushing or mutating external state. Never push to `main` (or the default branch), force-push `main`, or merge or close a teammate's PR. Keep GitHub comments concise, evidence-backed, and free of private details, using verified human-readable model attribution only when requested.
 
 ## 1. Check if the work is still needed
 
